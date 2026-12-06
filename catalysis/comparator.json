@@ -1,0 +1,25 @@
+{
+  "challenge_module": "ChallengeCatalysis",
+  "solution_module": "SolutionCatalysis",
+  "theorem_names": [
+    "C126Qualitative.approximate_reachable_iff",
+    "C126Qualitative.positiveDefinite_exact_reachable_iff",
+    "C126Qualitative.approximate_separable_small_correlation",
+    "C126Qualitative.positiveDefinite_exact_separable_small_information",
+    "C126Memory.retained_memory",
+    "C126Pilot.Dimensions.physical_content_and_row_support",
+    "C126Pilot.Dimensions.physical_mixed_rank_and_support"
+  ],
+  "definition_names": [
+    "C126Qualitative.traceDistance",
+    "C126Memory.HasProtocol",
+    "C126Pilot.Dimensions.projector",
+    "C126Pilot.Dimensions.mixedProjector"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

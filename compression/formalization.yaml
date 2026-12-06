@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: Exact physical compression equalities for a correlated catalyst
+  description: The original Haar and cyclic joint output preserves trace distance to every target-product
+    reference and preserves mutual information under physical compression and the finite-index identity-coset
+    placement.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+  responsible_maintainers:
+  - Mark Gladden
+classification:
+  arxiv:
+  - quant-ph
+  msc2020:
+  - 81P17
+  - 81P47
+sources:
+- title: 'Residual symmetry under finite correlated catalysis: a compact Lie group criterion and retained-memory
+    bounds'
+  authors:
+  - Mark Gladden
+  type: paper
+  relationship: formalizes
+  location: C126 v0.6, technical supplement §S3 p. 3 Eqs. (S12) and (S14) for the local equalities, and
+    §S6.2 pp. 6–7 plus article Appendix B p. 11 for the finite-coset lift.
+  note: Gives exact preservation for the jointly recoverable physical output and entire catalyst.
+- title: Introduction to Representation Theory
+  authors:
+  - Pavel Etingof
+  - Oleg Golberg
+  - Sebastian Hensel
+  - Tiankai Liu
+  - Alex Schwendner
+  - Dmitry Vaintrob
+  - Elena Yudovina
+  type: book
+  id: https://doi.org/10.1090/stml/059
+  relationship: background
+  note: Representation-theoretic background for the finite symmetric-group Fourier decomposition.
+status:
+  scope: The actual recoverable joint Haar and cyclic output for the same source, seed, sample and tableau
+    anchors, with arbitrary target density references for trace distance. Singular density matrices are
+    allowed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+automation:
+  methods:
+  - method: agent
+    framework: AbPh research and Lean verification workflows
+    tool_setup: Lean 4.36.0, pinned Mathlib, and Lean Lake Comparator
+    prompting_notes: AI systems contributed to the manuscript and wrote the Lean proofs.
+  notes: Mark Gladden designed and directed AbPh through EQP AI.
+fidelity:
+  divergences: The standalone statement uses the accepted entrywise Haar-integral expression for the actual
+    cyclic joint. The Solution proves its identification with the native cyclic output and uses the accepted
+    physical equalities.
+review:
+  status: agent-reviewed
+  notes: The statement mapping and local validation evidence accompany this package. The Comparator
+    also checks eight supporting constructor declarations. The two listed alignments are the manuscript-facing
+    equalities.
+alignment:
+  statements:
+  - source: C126 v0.6, Supplement §S3 p. 3 Eqs. (S12) and (S14)
+    lean: C126Expanded.Compression.exact_local_compression
+    module: SolutionCompression
+    status: proved
+  - source: C126 v0.6, Supplement §S3 p. 3 Eqs. (S12) and (S14) and article Appendix B p. 11
+    lean: C126Expanded.Compression.exact_lifted_compression
+    module: SolutionCompression
+    status: proved

@@ -1,0 +1,23 @@
+{
+  "challenge_module": "ChallengeCompression",
+  "solution_module": "SolutionCompression",
+  "theorem_names": [
+    "C126Expanded.Compression.exact_local_compression",
+    "C126Expanded.Compression.exact_lifted_compression",
+    "C126ContinuousLawPhysicalStates.power_density",
+    "C126TypedCyclicActualCovariance.power_unitary",
+    "C126TypedCyclicActualCovariance.power_rawMul",
+    "C126TypedCyclicActualCovariance.power_rawOne",
+    "C126HaarChoiCoreDraft.pair_nonneg",
+    "C126ActualICProductBornRiskDraft.productPOVM_posSemidef",
+    "C126CompactOrbitAccuracyDraft.exists_nearest",
+    "C126FlaggedPhysicalTwirlCodec.units_laws"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,134 @@
+version: v0.4
+project:
+  name: Reachability and retained memory in finite correlated catalysis
+  description: Residual symmetry classifies attainable targets under covariant dynamics with exact
+    whole-catalyst return. A constructive retained-memory bound applies to admissible positive-definite
+    targets. Exact Fourier-projector rank and row-support formulas describe the physical sectors of
+    the construction.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+  responsible_maintainers:
+  - Mark Gladden
+classification:
+  arxiv:
+  - quant-ph
+  - math.RT
+  msc2020:
+  - 81P47
+  - 22C05
+  - 20C30
+sources:
+- title: 'Residual symmetry under finite correlated catalysis: a compact Lie group criterion and retained-memory
+    bounds'
+  authors:
+  - Mark Gladden
+  type: paper
+  relationship: formalizes
+  location: C126 v0.6, Theorem 1 (§2 p. 2, Eqs. (5)–(6)), Theorem 2 (§6 p. 6, Eqs. (39)–(44)), and
+    technical supplement §§S4.1 and S6.1–S6.2, especially Eqs. (S15), (S17), (S18), and (S27)–(S33).
+  note: States the operational classification, the sufficient retained-memory estimate, and the exact
+    sector dimension formulas.
+- title: Correlation in Catalysts Enables Arbitrary Manipulation of Quantum Coherence
+  authors:
+  - Ryuji Takagi
+  - Naoto Shiraishi
+  type: paper
+  id: https://arxiv.org/abs/2106.12592v3
+  relationship: background
+  note: Related correlated-catalyst coherence manipulation under a different covariance setup.
+- title: Covariant catalysis requires correlations and good quantum reference frames degrade little
+  authors:
+  - Lauritz van Luijk
+  - Reinhard F. Werner
+  - Henrik Wilming
+  type: paper
+  id: https://arxiv.org/abs/2301.09877v3
+  relationship: background
+  note: Context for correlating covariant catalysts and returning the catalyst state.
+- title: Phase-asymmetry resource interconversion via estimation
+  authors:
+  - Varun Narasimhachar
+  - Gilad Gour
+  type: paper
+  id: https://arxiv.org/abs/1311.4630v3
+  relationship: background
+  note: The state-estimation approach is a precursor to the orbit estimation used by the retained-memory
+    protocol.
+- title: Efficient Quantum Compression for Ensembles of Identically Prepared Mixed States
+  authors:
+  - Yuxiang Yang
+  - Giulio Chiribella
+  - Daniel Ebler
+  type: paper
+  id: https://arxiv.org/abs/1506.03542v4
+  relationship: background
+  note: Schur compression of identical inputs is related to reducing the retained physical memory.
+- title: A New Approach to Representation Theory of Symmetric Groups
+  authors:
+  - Andrei Okounkov
+  - Anatoly Vershik
+  type: paper
+  id: https://www.esi.ac.at/preprints/esi333.pdf
+  relationship: background
+  note: Young content and branching background for the representation-theoretic dimension formulas.
+- title: Bounded Littlewood identity related to alternating sign matrices
+  authors:
+  - Ilse Fischer
+  type: paper
+  id: https://arxiv.org/abs/2301.00175v2
+  relationship: background
+  note: The bounded Littlewood identity gives context for the aggregate dimension estimates that use
+    the individual sector counts.
+status:
+  scope: Approximate reachability includes singular targets. Exact classification and the sufficient
+    memory bound require positive-definite targets. The dimension formulas concern the actual one-factor
+    and mixed Fourier-projector sectors.
+  sorry_count: 0
+  sorry_in_definitions: 0
+automation:
+  methods:
+  - method: agent
+    framework: AbPh research and Lean verification workflows
+    tool_setup: Lean 4.36.0, pinned Mathlib, and Lean Lake Comparator
+    prompting_notes: AI systems contributed to the manuscript and wrote the Lean proofs.
+  notes: Mark Gladden designed and directed AbPh through EQP AI and maintains the formalization.
+fidelity:
+  divergences: The exact attainment statement retains positive definiteness. The memory estimate fixes
+    the source-dependent constant before the target and tolerance and states the remainder above its
+    sample threshold. The direct projector-trace formulas use the native range-to-trace identifications.
+    Schur, semistandard, hook-length, and Weyl conversions remain analytic.
+review:
+  status: agent-reviewed
+  notes: Independent source review matched the seven statements to the adopted manuscript and accepted
+    proofs. The Comparator checks the combined layout with Lean and NanoDa.
+alignment:
+  statements:
+  - source: C126 v0.6, Theorem 1, §2 p. 2, Eqs. (5)–(6) and the full-rank exact clause
+    lean: C126Qualitative.approximate_reachable_iff
+    module: SolutionCatalysis
+    status: proved
+  - source: C126 v0.6, Theorem 1, §2 p. 2, Eqs. (5)–(6) and the full-rank exact clause
+    lean: C126Qualitative.positiveDefinite_exact_reachable_iff
+    module: SolutionCatalysis
+    status: proved
+  - source: C126 v0.6, Theorem 1, §2 p. 2, Eqs. (5)–(6) and the full-rank exact clause
+    lean: C126Qualitative.approximate_separable_small_correlation
+    module: SolutionCatalysis
+    status: proved
+  - source: C126 v0.6, Theorem 1, §2 p. 2, Eqs. (5)–(6) and the full-rank exact clause
+    lean: C126Qualitative.positiveDefinite_exact_separable_small_information
+    module: SolutionCatalysis
+    status: proved
+  - source: C126 v0.6, Theorem 2, §6 p. 6, Eqs. (39)–(44), and supplement §§S6.1–S6.2
+    lean: C126Memory.retained_memory
+    module: SolutionCatalysis
+    status: proved
+  - source: C126 v0.6, Technical supplement §S4.1 p. 4, Eqs. (S15), (S17), and (S18)
+    lean: C126Pilot.Dimensions.physical_content_and_row_support
+    module: SolutionCatalysis
+    status: proved
+  - source: C126 v0.6, Technical supplement §S4.1 p. 4, Eqs. (S15), (S17), and (S18)
+    lean: C126Pilot.Dimensions.physical_mixed_rank_and_support
+    module: SolutionCatalysis
+    status: proved

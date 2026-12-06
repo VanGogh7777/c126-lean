@@ -1,0 +1,8 @@
+module
+
+import LeanPool.C126Compression
+
+#print axioms C126ActualCompressedFamily.reference_distance_eq
+#print axioms C126ActualCompressedFiniteIndexLift.original_reference_distance_eq
+#print axioms C126ActualCompressedFamily.mutualInformation_eq
+#print axioms C126ActualCompressedFiniteIndexLift.original_mutualInformation_eq

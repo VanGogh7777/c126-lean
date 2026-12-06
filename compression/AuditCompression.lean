@@ -1,0 +1,14 @@
+module
+
+import SolutionCompression
+
+#print axioms C126Expanded.Compression.exact_local_compression
+#print axioms C126Expanded.Compression.exact_lifted_compression
+#print axioms C126ContinuousLawPhysicalStates.power_density
+#print axioms C126TypedCyclicActualCovariance.power_unitary
+#print axioms C126TypedCyclicActualCovariance.power_rawMul
+#print axioms C126TypedCyclicActualCovariance.power_rawOne
+#print axioms C126HaarChoiCoreDraft.pair_nonneg
+#print axioms C126ActualICProductBornRiskDraft.productPOVM_posSemidef
+#print axioms C126CompactOrbitAccuracyDraft.exists_nearest
+#print axioms C126FlaggedPhysicalTwirlCodec.units_laws

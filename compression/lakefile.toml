@@ -1,0 +1,27 @@
+name = "C126Compression"
+version = "0.1.0"
+defaultTargets = ["C126Proofs"]
+moreLeanArgs = ["-j2", "-M8192", "-D", "Elab.async=false"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "C126Proofs"
+srcDir = "proofs"
+roots = ["LeanPool.C126Compression"]
+globs = ["LeanPool.C126Compression", "LeanPool.C126.+"]
+
+[[lean_lib]]
+name = "AuditNative"
+
+[[lean_lib]]
+name = "ChallengeCompression"
+
+[[lean_lib]]
+name = "SolutionCompression"
+
+[[lean_lib]]
+name = "AuditCompression"

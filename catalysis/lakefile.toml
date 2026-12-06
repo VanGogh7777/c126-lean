@@ -1,0 +1,27 @@
+name = "C126Expanded"
+version = "0.1.0"
+defaultTargets = ["C126Proofs"]
+moreLeanArgs = ["-j2", "-M8192", "-D", "Elab.async=false"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "C126Proofs"
+srcDir = "proofs"
+roots = ["LeanPool.C126Expanded"]
+globs = ["LeanPool.C126Expanded", "LeanPool.C126.+"]
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "ChallengeCatalysis"
+
+[[lean_lib]]
+name = "SolutionCatalysis"
+
+[[lean_lib]]
+name = "AuditCatalysis"
