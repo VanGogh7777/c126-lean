@@ -1,9 +1,13 @@
 version: v0.4
 project:
   name: Exact physical compression equalities for a correlated catalyst
-  description: The original Haar and cyclic joint output preserves trace distance to every target-product
-    reference and preserves mutual information under physical compression and the finite-index identity-coset
-    placement.
+  description: >-
+    We prove exact local and finite-index compression equalities for the Haar/cyclic protocol
+    variant that selects an orbit element by minimizing the sum of absolute matrix-entry differences.
+    This estimator can choose a different prepared target from the manuscript's trace-distance
+    estimator. For the variant's joint state and entire catalyst, compression preserves quantum
+    trace distance to every target-product reference and preserves target–catalyst mutual information,
+    including after placement in the identity-coset block.
   authors:
   - Mark Gladden
   license: Apache-2.0
@@ -21,10 +25,11 @@ sources:
   authors:
   - Mark Gladden
   type: paper
-  relationship: formalizes
+  relationship: adapts
   location: C126 v0.6, technical supplement §S3 p. 3 Eqs. (S12) and (S14) for the local equalities, and
     §S6.2 pp. 6–7 plus article Appendix B p. 11 for the finite-coset lift.
-  note: Gives exact preservation for the jointly recoverable physical output and entire catalyst.
+  note: The equalities concern the jointly recoverable output of the entrywise orbit-estimator variant
+    and its entire catalyst.
 - title: Introduction to Representation Theory
   authors:
   - Pavel Etingof
@@ -38,10 +43,15 @@ sources:
   id: https://doi.org/10.1090/stml/059
   relationship: background
   note: Representation-theoretic background for the finite symmetric-group Fourier decomposition.
+related_formalizations:
+- id: https://github.com/VanGogh7777/c126-lean/tree/9d9bed22a5c1632f279ea778eccb8a291abe9560/compression/proofs/LeanPool/C126
+  relationship: Reuses the C126 v0.5 Lean companion proof library.
+  note: Immutable public location of the selected companion modules as ported for Compression,
+    including the compact-orbit estimator, cyclic family and physical compression proofs.
 status:
-  scope: The actual recoverable joint Haar and cyclic output for the same source, seed, sample and tableau
-    anchors, with arbitrary target density references for trace distance. Singular density matrices are
-    allowed.
+  scope: The recoverable joint Haar/cyclic output selected by the entrywise orbit estimator,
+    with the same source, seed, sample and tableau anchors and arbitrary target density references
+    for trace distance. Singular density matrices are allowed.
   sorry_count: 0
   sorry_in_definitions: 0
 automation:
@@ -52,21 +62,36 @@ automation:
     prompting_notes: AI systems contributed to the manuscript and wrote the Lean proofs.
   notes: Mark Gladden designed and directed AbPh through EQP AI.
 fidelity:
-  divergences: The standalone statement uses the accepted entrywise Haar-integral expression for the actual
-    cyclic joint. The Solution proves its identification with the native cyclic output and uses the accepted
-    physical equalities.
+  divergences: >-
+    The manuscript projects the empirical estimate onto the source orbit by minimizing quantum
+    trace distance. Lean minimizes the sum of absolute matrix-entry differences instead, so the
+    two estimators can select different orbit elements and prepare different target states. The
+    two compared equalities are for the joint state of Lean's entrywise estimator. The trace
+    distance preserved by compression is half the trace norm of the difference from the
+    target-product reference. The Solution identifies the Haar-integral joint with the cyclic
+    output of this same estimator.
 review:
-  status: agent-reviewed
-  notes: The statement mapping and local validation evidence accompany this package. The Comparator
-    also checks eight supporting constructor declarations. The two listed alignments are the manuscript-facing
-    equalities.
+  status: mechanical-only
+  notes: >-
+    Run 47706971182 mechanically checked the two equalities and eight supporting declarations on
+    these executable inputs. The earlier standalone C126 v0.6 Compression proof port had a separate
+    GPT-6.2 Sol xhigh source review of the two statements against four native endpoint results, their
+    hypotheses and model bindings, and the compatibility edits. That review covered the Lean port
+    and its native endpoint correspondence.
 alignment:
   statements:
-  - source: C126 v0.6, Supplement §S3 p. 3 Eqs. (S12) and (S14)
+  - source: >-
+      C126 v0.6, Supplement §S3 p. 3 Eqs. (S12) and (S14), local distance and information
+      preservation for the sum-of-absolute-entry-differences orbit estimator variant, which
+      can prepare a different target from the manuscript's trace-distance estimator.
     lean: C126Expanded.Compression.exact_local_compression
     module: SolutionCompression
     status: proved
-  - source: C126 v0.6, Supplement §S3 p. 3 Eqs. (S12) and (S14) and article Appendix B p. 11
+  - source: >-
+      C126 v0.6, Supplement §S3 p. 3 Eqs. (S12) and (S14) and article Appendix B p. 11,
+      distance and information preservation for the sum-of-absolute-entry-differences orbit
+      estimator variant after finite-index identity-coset placement. This estimator can prepare
+      a different target from the manuscript's trace-distance estimator.
     lean: C126Expanded.Compression.exact_lifted_compression
     module: SolutionCompression
     status: proved
